@@ -1,0 +1,147 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ENUMS
+
+enum Platform {
+  SATUSEHAT_MOBILE
+  SATUSEHAT_PLATFORM
+  SATUSEHAT_PORTAL
+}
+
+enum ProjectStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  DONE
+  CARRY_OVER
+}
+
+enum PersonnelStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum DocumentStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  DONE
+  CARRY_OVER
+}
+
+// PERSONNEL
+
+model Personnel {
+  id       String          @id @default(cuid())
+  name     String
+  position String
+  status   PersonnelStatus @default(ACTIVE)
+
+  projectAssignments  ProjectPIC[]
+  documentAssignments DocumentPIC[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// PROJECT
+
+model Project {
+  id          String        @id @default(cuid())
+  name        String
+  month       Int
+  year        Int
+  platform    Platform
+  status      ProjectStatus @default(NOT_STARTED)
+  description String?
+  notes       String?
+
+  picAssignments ProjectPIC[]
+  documents      Document[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([platform])
+  @@index([status])
+  @@index([name])
+  @@index([year, month])
+}
+
+// PROJECT PIC (MANY-TO-MANY)
+
+model ProjectPIC {
+  projectId   String
+  personnelId String
+
+  project   Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  personnel Personnel @relation(fields: [personnelId], references: [id], onDelete: Restrict)
+
+  assignedAt DateTime @default(now())
+
+  @@id([projectId, personnelId])
+  @@index([personnelId])
+}
+
+// DOCUMENT
+
+model Document {
+  id              String         @id @default(cuid())
+  projectId       String
+  documentTypeId  String
+  name            String
+  month           Int
+  year            Int
+  wordDocumentUrl String?
+  pdfDocumentUrl  String?
+  status          DocumentStatus @default(NOT_STARTED)
+  description     String?
+  notes           String?
+
+  project      Project      @relation(fields: [projectId], references: [id], onDelete: Restrict)
+  documentType DocumentType @relation(fields: [documentTypeId], references: [id], onDelete: Restrict)
+
+  picAssignments DocumentPIC[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([projectId])
+  @@index([documentTypeId])
+  @@index([status])
+  @@index([year, month])
+  @@index([name])
+}
+
+// DOCUMENT PIC (MANY-TO-MANY)
+
+model DocumentPIC {
+  documentId  String
+  personnelId String
+
+  document  Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  personnel Personnel @relation(fields: [personnelId], references: [id], onDelete: Restrict)
+
+  assignedAt DateTime @default(now())
+
+  @@id([documentId, personnelId])
+  @@index([personnelId])
+}
+
+// DOCUMENT TYPE
+
+model DocumentType {
+  id       String  @id @default(cuid())
+  name     String  @unique
+  isActive Boolean @default(true)
+
+  documents Document[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
