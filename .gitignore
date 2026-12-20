@@ -72,3 +72,6 @@ Thumbs.db
 /DATABASE.md
 /DESIGNS.md
 /PRD.md
+
+# Internal project files
+/prisma/
