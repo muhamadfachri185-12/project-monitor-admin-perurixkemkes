@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Project Monitor Admin – PERURI x Kemenkes
 
-## Getting Started
+## Overview
 
-First, run the development server:
+**Project Monitor Admin** is a web-based project monitoring and administration system developed to simplify project management, monthly progress tracking, and document monitoring within the PERURI x Kemenkes environment.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The application aims to replace manual Excel-based monitoring workflows with a centralized platform where administrators can manage project information, monitor deliverables, organize documentation, and track personnel assignments more efficiently.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Key Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Dashboard** – Provides an overview of project activities and monitoring progress.
+- **Project Management** – Manage project information, platforms, statuses, and assigned personnel.
+- **Personnel Management** – Manage personnel records, positions, and active/inactive status.
+- **Document Management** – Organize project documents, document types, and deliverable statuses.
+- **Monthly Monitoring** – Track project deliverables and progress based on monthly reporting periods.
+- **Reporting** – Support project monitoring and progress analysis.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tech Stack
 
-## Learn More
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Prisma ORM
+- PostgreSQL (Supabase)
+- Axios
+- Zustand
+- React Hook Form
+- Zod
+- Recharts
 
-To learn more about Next.js, take a look at the following resources:
+## Project Goals
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The main goals of this application are to:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Centralize project and document monitoring data.
+2. Reduce manual work involved in maintaining Excel monitoring sheets.
+3. Improve visibility into project progress and deliverable status.
+4. Simplify personnel and project assignment management.
+5. Provide a structured foundation for future reporting and monitoring improvements.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Project Status:** On Development
