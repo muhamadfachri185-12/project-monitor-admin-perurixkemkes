@@ -1,8 +1,8 @@
-# Project Monitor Admin – PERURI x Kemenkes
+# Project Monitor Admin 
 
 ## Overview
 
-**Project Monitor Admin** is a web-based project monitoring and administration system developed to simplify project management, monthly progress tracking, and document monitoring within the PERURI x Kemenkes environment.
+**Project Monitor Admin** is a web-based project monitoring and administration system developed to simplify project management, monthly progress tracking, and document monitoring.
 
 The application aims to replace manual Excel-based monitoring workflows with a centralized platform where administrators can manage project information, monitor deliverables, organize documentation, and track personnel assignments more efficiently.
 
